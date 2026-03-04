@@ -1,0 +1,81 @@
+#vexto-quick-settings-window {
+    background-color: #242424;
+    color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+
+#vexto-quick-settings-button {
+    background: transparent;
+    border: none;
+    padding: 0 8px;
+}
+
+#quick-settings-time {
+    font-size: 28px;
+    font-weight: 800;
+    color: white;
+}
+
+#quick-settings-date {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+#quick-settings-calendar-window {
+    background-color: #242424;
+    border-radius: 16px;
+    border: 1px solid #333333;
+}
+
+#quick-settings-calendar-window calendar {
+    background-color: transparent;
+    color: white;
+    border: none;
+}
+
+.quick-settings-tile {
+    background-color: #333333;
+    border-radius: 12px;
+    padding: 0;
+    min-height: 120px;
+    transition: background-color 0.2s;
+}
+
+.quick-settings-tile-active {
+    background-color: #1a5fb4;
+    color: white;
+}
+
+.quick-settings-tile-inactive {
+    background-color: #333333;
+    color: #888;
+}
+
+.quick-settings-footer {
+    padding-top: 12px;
+    border-top: 1px solid #333;
+}
+
+#quick-settings-settings-button {
+    background: #444;
+    border-radius: 50%;
+    padding: 6px;
+}
+
+#quick-settings-settings-button:hover {
+    background: #555;
+}
+
+scale slider {
+    background: #1a5fb4;
+    border-radius: 50%;
+    min-height: 14px;
+    min-width: 14px;
+}
+
+scale trough {
+    background-color: #444;
+    border-radius: 4px;
+    min-height: 6px;
+}

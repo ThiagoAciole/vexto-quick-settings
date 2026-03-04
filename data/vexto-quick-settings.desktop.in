@@ -1,0 +1,10 @@
+[Xfce Panel]
+Type=X-XFCE-PanelPlugin
+Encoding=UTF-8
+Name=Vexto Quick Settings
+Comment=Acesse configurações rápidas de rede, som e bateria
+Icon=vexto-quick-settings
+X-XFCE-Module=vexto-quick-settings
+X-XFCE-Internal=false
+X-XFCE-Unique=false
+X-XFCE-API=2.0
