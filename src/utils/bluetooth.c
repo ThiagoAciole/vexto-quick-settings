@@ -1,13 +1,13 @@
 #include <gio/gio.h>
-#include "../vexto-quick-settings.h"
+#include "../labs-quick-settings.h"
 
 static gboolean update_ui_idle(gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
-    if (qs) vexto_quick_settings_ui_update_all(qs);
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
+    if (qs) labs_quick_settings_ui_update_all(qs);
     return FALSE;
 }
 
-static void update_bluetooth_state(VextoQuickSettings *qs) {
+static void update_bluetooth_state(LabsQuickSettings *qs) {
     GDBusProxy *proxy = G_DBUS_PROXY(qs->bluetooth_data);
     if (!proxy) return;
 
@@ -21,12 +21,12 @@ static void update_bluetooth_state(VextoQuickSettings *qs) {
 }
 
 static void on_bluetooth_signal(GDBusProxy *proxy, char *sender, char *signal, GVariant *params, gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
     if (qs) update_bluetooth_state(qs);
 }
 
 static void on_bluetooth_proxy_ready(GObject *source, GAsyncResult *res, gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
     GError *error = NULL;
     GDBusProxy *proxy = g_dbus_proxy_new_for_bus_finish(res, &error);
 
@@ -43,7 +43,7 @@ static void on_bluetooth_proxy_ready(GObject *source, GAsyncResult *res, gpointe
     }
 }
 
-void vexto_quick_settings_bluetooth_init(VextoQuickSettings *qs) {
+void labs_quick_settings_bluetooth_init(LabsQuickSettings *qs) {
     g_dbus_proxy_new_for_bus(G_BUS_TYPE_SYSTEM,
                              G_DBUS_PROXY_FLAGS_NONE,
                              NULL,
@@ -55,14 +55,14 @@ void vexto_quick_settings_bluetooth_init(VextoQuickSettings *qs) {
                              qs);
 }
 
-void vexto_quick_settings_bluetooth_cleanup(VextoQuickSettings *qs) {
+void labs_quick_settings_bluetooth_cleanup(LabsQuickSettings *qs) {
     if (qs->bluetooth_data) {
         g_object_unref(qs->bluetooth_data);
         qs->bluetooth_data = NULL;
     }
 }
 
-void vexto_quick_settings_bluetooth_toggle(VextoQuickSettings *qs) {
+void labs_quick_settings_bluetooth_toggle(LabsQuickSettings *qs) {
     GDBusProxy *proxy = G_DBUS_PROXY(qs->bluetooth_data);
     if (!proxy) return;
 

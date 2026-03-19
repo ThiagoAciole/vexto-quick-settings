@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-# Script de instalação do Vexto Quick Settings
+# Script de instalação do Labs Quick Settings
 # Focado em garantir estabilidade total
 
 COLOR_RED='\033[0;31m'
@@ -14,7 +14,7 @@ function print_success() { echo -e "${COLOR_GREEN}[OK] $1${COLOR_NC}"; }
 function print_error() { echo -e "${COLOR_RED}[ERRO] $1${COLOR_NC}"; }
 
 function main() {
-    echo "=== Preparando instalação do Vexto Quick Settings ==="
+    echo "=== Preparando instalação do Labs Quick Settings ==="
     
     # 1. Verificar dependências
     print_info "Verificando pacotes necessários..."
@@ -54,8 +54,8 @@ function main() {
     echo ""
     print_success "INSTALAÇÃO FINALIZADA!"
     echo "-------------------------------------------------------"
-    echo "DICA: O plugin 'Vexto Quick Settings' deve aparecer"
-    echo "logo ABAIXO do 'Vexto Launcher' na lista (ordem alfabética)."
+    echo "DICA: O plugin 'Labs Quick Settings' deve aparecer"
+    echo "logo ABAIXO do 'Labs Launcher' na lista (ordem alfabética)."
     echo "Se não encontrar, role a lista até o final."
     echo "-------------------------------------------------------"
 }

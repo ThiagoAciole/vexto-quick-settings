@@ -1,13 +1,13 @@
 #include <upower.h>
-#include "../vexto-quick-settings.h"
+#include "../labs-quick-settings.h"
 
 static gboolean update_ui_idle(gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
-    if (qs) vexto_quick_settings_ui_update_all(qs);
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
+    if (qs) labs_quick_settings_ui_update_all(qs);
     return FALSE;
 }
 
-static void update_power_state(UpDevice *device, VextoQuickSettings *qs) {
+static void update_power_state(UpDevice *device, LabsQuickSettings *qs) {
     UpDeviceKind kind;
     UpDeviceState state;
     double percentage;
@@ -29,10 +29,10 @@ static void update_power_state(UpDevice *device, VextoQuickSettings *qs) {
 }
 
 static void on_device_changed(UpDevice *device, GParamSpec *pspec, gpointer user_data) {
-    update_power_state(device, (VextoQuickSettings *)user_data);
+    update_power_state(device, (LabsQuickSettings *)user_data);
 }
 
-void vexto_quick_settings_power_init(VextoQuickSettings *qs) {
+void labs_quick_settings_power_init(LabsQuickSettings *qs) {
     UpClient *client = up_client_new();
     if (!client) {
         qs->power.present = FALSE;
@@ -50,7 +50,7 @@ void vexto_quick_settings_power_init(VextoQuickSettings *qs) {
     g_object_unref(client);
 }
 
-void vexto_quick_settings_power_cleanup(VextoQuickSettings *qs) {
+void labs_quick_settings_power_cleanup(LabsQuickSettings *qs) {
     if (qs->power_data) {
         g_object_unref(qs->power_data);
     }

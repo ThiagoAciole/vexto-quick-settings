@@ -1,11 +1,11 @@
-#include "../vexto-quick-settings.h"
+#include "../labs-quick-settings.h"
 #include <time.h>
 
 static void qs_construct(XfcePanelPlugin *plugin);
 XFCE_PANEL_PLUGIN_REGISTER(qs_construct);
 
 static gboolean update_time(gpointer data) {
-  VextoQuickSettings *qs = (VextoQuickSettings *)data;
+  LabsQuickSettings *qs = (LabsQuickSettings *)data;
   if (!qs || !qs->panel_label) return FALSE;
   
   time_t rawtime;
@@ -18,50 +18,50 @@ static gboolean update_time(gpointer data) {
   return TRUE;
 }
 
-static gboolean qs_button_press(GtkWidget *widget, GdkEventButton *event, VextoQuickSettings *qs) {
+static gboolean qs_button_press(GtkWidget *widget, GdkEventButton *event, LabsQuickSettings *qs) {
   if (event->button == 1) {
     if (qs->window && gtk_widget_get_visible(qs->window)) {
-      vexto_quick_settings_window_hide(qs);
+      labs_quick_settings_window_hide(qs);
     } else {
-      vexto_quick_settings_window_show(qs);
+      labs_quick_settings_window_show(qs);
     }
     return TRUE;
   }
   return FALSE;
 }
 
-static void qs_free(XfcePanelPlugin *plugin, VextoQuickSettings *qs) {
+static void qs_free(XfcePanelPlugin *plugin, LabsQuickSettings *qs) {
   if (qs->time_update_id > 0) g_source_remove(qs->time_update_id);
   
-  vexto_quick_settings_network_cleanup(qs);
-  vexto_quick_settings_audio_cleanup(qs);
-  vexto_quick_settings_power_cleanup(qs);
-  vexto_quick_settings_bluetooth_cleanup(qs);
+  labs_quick_settings_network_cleanup(qs);
+  labs_quick_settings_audio_cleanup(qs);
+  labs_quick_settings_power_cleanup(qs);
+  labs_quick_settings_bluetooth_cleanup(qs);
 
   if (qs->window) gtk_widget_destroy(qs->window);
-  g_slice_free(VextoQuickSettings, qs);
+  g_slice_free(LabsQuickSettings, qs);
 }
 
 static void qs_construct(XfcePanelPlugin *plugin) {
-  g_message("VextoQS: Iniciando construção...");
-  VextoQuickSettings *qs = g_slice_new0(VextoQuickSettings);
+  g_message("LabsQS: Iniciando construção...");
+  LabsQuickSettings *qs = g_slice_new0(LabsQuickSettings);
   qs->plugin = plugin;
 
-  g_message("VextoQS: Inicializando Estilos...");
-  vexto_quick_settings_style_init();
+  g_message("LabsQS: Inicializando Estilos...");
+  labs_quick_settings_style_init();
   
-  g_message("VextoQS: Inicializando Janela...");
-  vexto_quick_settings_window_init(qs);
+  g_message("LabsQS: Inicializando Janela...");
+  labs_quick_settings_window_init(qs);
 
-  g_message("VextoQS: Conectando System Services...");
-  vexto_quick_settings_network_init(qs);
-  vexto_quick_settings_audio_init(qs);
-  vexto_quick_settings_power_init(qs);
-  vexto_quick_settings_bluetooth_init(qs);
+  g_message("LabsQS: Conectando System Services...");
+  labs_quick_settings_network_init(qs);
+  labs_quick_settings_audio_init(qs);
+  labs_quick_settings_power_init(qs);
+  labs_quick_settings_bluetooth_init(qs);
 
-  g_message("VextoQS: Criando Botão do Painel...");
+  g_message("LabsQS: Criando Botão do Painel...");
   qs->panel_button = xfce_panel_create_button();
-  gtk_widget_set_name(qs->panel_button, "vexto-quick-settings-button");
+  gtk_widget_set_name(qs->panel_button, "labs-quick-settings-button");
   gtk_button_set_relief(GTK_BUTTON(qs->panel_button), GTK_RELIEF_NONE);
 
   qs->panel_box = gtk_box_new(GTK_ORIENTATION_HORIZONTAL, 10);

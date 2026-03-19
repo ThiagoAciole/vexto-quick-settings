@@ -1,4 +1,4 @@
-# Vexto Quick Settings
+# Labs Quick Settings
 
 Um plugin moderno de configurações rápidas para o painel do XFCE, integrado com os backends nativos do Linux.
 
@@ -22,7 +22,7 @@ bash install.sh
 ```
 
 ## Arquitetura
-O plugin segue um modelo modular inspirado no `vexto-launcher`:
+O plugin segue um modelo modular inspirado no `labs-launcher`:
 - `src/core/`: Ciclo de vida do plugin no painel.
 - `src/components/`: Gerenciamento do Popup e Widgets.
 - `src/utils/`: Drivers de integração com o hardware do sistema.

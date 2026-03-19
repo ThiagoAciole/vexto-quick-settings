@@ -1,5 +1,5 @@
 #include <pulse/pulseaudio.h>
-#include "../vexto-quick-settings.h"
+#include "../labs-quick-settings.h"
 
 typedef struct {
     pa_threaded_mainloop *mainloop;
@@ -8,13 +8,13 @@ typedef struct {
 } PulseData;
 
 static gboolean update_ui_idle(gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
-    if (qs) vexto_quick_settings_ui_update_all(qs);
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
+    if (qs) labs_quick_settings_ui_update_all(qs);
     return FALSE;
 }
 
 static void sink_info_cb(pa_context *c, const pa_sink_info *i, int eol, void *userdata) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)userdata;
+    LabsQuickSettings *qs = (LabsQuickSettings *)userdata;
     if (eol > 0 || !i || !qs) return;
 
     qs->audio.volume = (double)pa_cvolume_avg(&i->volume) / PA_VOLUME_NORM;
@@ -30,7 +30,7 @@ static void subscribe_cb(pa_context *c, pa_subscription_event_type_t t, uint32_t
 }
 
 static void context_state_cb(pa_context *c, void *userdata) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)userdata;
+    LabsQuickSettings *qs = (LabsQuickSettings *)userdata;
     switch (pa_context_get_state(c)) {
         case PA_CONTEXT_READY:
             pa_context_set_subscribe_callback(c, subscribe_cb, qs);
@@ -45,7 +45,7 @@ static void context_state_cb(pa_context *c, void *userdata) {
     }
 }
 
-void vexto_quick_settings_audio_init(VextoQuickSettings *qs) {
+void labs_quick_settings_audio_init(LabsQuickSettings *qs) {
     if (!qs) return;
     PulseData *pt = g_new0(PulseData, 1);
     qs->audio_data = pt;
@@ -53,7 +53,7 @@ void vexto_quick_settings_audio_init(VextoQuickSettings *qs) {
     pt->mainloop = pa_threaded_mainloop_new();
     if (!pt->mainloop) return;
 
-    pt->context = pa_context_new(pa_threaded_mainloop_get_api(pt->mainloop), "VextoQuickSettings");
+    pt->context = pa_context_new(pa_threaded_mainloop_get_api(pt->mainloop), "LabsQuickSettings");
     
     pa_context_set_state_callback(pt->context, context_state_cb, qs);
     pa_threaded_mainloop_start(pt->mainloop);
@@ -63,7 +63,7 @@ void vexto_quick_settings_audio_init(VextoQuickSettings *qs) {
     pa_threaded_mainloop_unlock(pt->mainloop);
 }
 
-void vexto_quick_settings_audio_cleanup(VextoQuickSettings *qs) {
+void labs_quick_settings_audio_cleanup(LabsQuickSettings *qs) {
     if (!qs || !qs->audio_data) return;
     PulseData *pt = (PulseData *)qs->audio_data;
     
@@ -75,7 +75,7 @@ void vexto_quick_settings_audio_cleanup(VextoQuickSettings *qs) {
     qs->audio_data = NULL;
 }
 
-void vexto_quick_settings_audio_set_volume(VextoQuickSettings *qs, double volume) {
+void labs_quick_settings_audio_set_volume(LabsQuickSettings *qs, double volume) {
     if (!qs || !qs->audio_data) return;
     PulseData *pt = (PulseData *)qs->audio_data;
 

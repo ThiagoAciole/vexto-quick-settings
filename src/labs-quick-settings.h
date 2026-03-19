@@ -7,8 +7,8 @@
 #include <libxfce4util/libxfce4util.h>
 
 /* Constants */
-#define PLUGIN_NAME "Vexto Quick Settings"
-#define PLUGIN_ID "vexto-quick-settings"
+#define PLUGIN_NAME "Labs Quick Settings"
+#define PLUGIN_ID "labs-quick-settings"
 #define POPUP_WIDTH 320
 #define POPUP_HEIGHT 300
 
@@ -79,37 +79,37 @@ typedef struct {
   void *network_data;   /* NM Client bits */
   void *power_data;     /* UPower bits */
   void *bluetooth_data; /* D-Bus bits */
-} VextoQuickSettings;
+} LabsQuickSettings;
 
 /* --- Component Functions --- */
 
 /* Janela & UI */
-void vexto_quick_settings_window_init(VextoQuickSettings *qs);
-void vexto_quick_settings_window_show(VextoQuickSettings *qs);
-void vexto_quick_settings_window_hide(VextoQuickSettings *qs);
-void vexto_quick_settings_ui_update_all(VextoQuickSettings *qs);
+void labs_quick_settings_window_init(LabsQuickSettings *qs);
+void labs_quick_settings_window_show(LabsQuickSettings *qs);
+void labs_quick_settings_window_hide(LabsQuickSettings *qs);
+void labs_quick_settings_ui_update_all(LabsQuickSettings *qs);
 
 /* Estilo */
-void vexto_quick_settings_style_init(void);
-void vexto_quick_settings_style_apply(GtkWidget *widget);
+void labs_quick_settings_style_init(void);
+void labs_quick_settings_style_apply(GtkWidget *widget);
 
 /* Integração de Rede (NM) */
-void vexto_quick_settings_network_init(VextoQuickSettings *qs);
-void vexto_quick_settings_network_cleanup(VextoQuickSettings *qs);
-void vexto_quick_settings_network_toggle(VextoQuickSettings *qs);
+void labs_quick_settings_network_init(LabsQuickSettings *qs);
+void labs_quick_settings_network_cleanup(LabsQuickSettings *qs);
+void labs_quick_settings_network_toggle(LabsQuickSettings *qs);
 
 /* Integração de Áudio (Pulse) */
-void vexto_quick_settings_audio_init(VextoQuickSettings *qs);
-void vexto_quick_settings_audio_cleanup(VextoQuickSettings *qs);
-void vexto_quick_settings_audio_set_volume(VextoQuickSettings *qs, double volume);
+void labs_quick_settings_audio_init(LabsQuickSettings *qs);
+void labs_quick_settings_audio_cleanup(LabsQuickSettings *qs);
+void labs_quick_settings_audio_set_volume(LabsQuickSettings *qs, double volume);
 
 /* Integração de Bateria (UPower) */
-void vexto_quick_settings_power_init(VextoQuickSettings *qs);
-void vexto_quick_settings_power_cleanup(VextoQuickSettings *qs);
+void labs_quick_settings_power_init(LabsQuickSettings *qs);
+void labs_quick_settings_power_cleanup(LabsQuickSettings *qs);
 
 /* Integração de Bluetooth (GDBus/BlueZ) */
-void vexto_quick_settings_bluetooth_init(VextoQuickSettings *qs);
-void vexto_quick_settings_bluetooth_cleanup(VextoQuickSettings *qs);
-void vexto_quick_settings_bluetooth_toggle(VextoQuickSettings *qs);
+void labs_quick_settings_bluetooth_init(LabsQuickSettings *qs);
+void labs_quick_settings_bluetooth_cleanup(LabsQuickSettings *qs);
+void labs_quick_settings_bluetooth_toggle(LabsQuickSettings *qs);
 
 #endif /* __VEXTO_QUICK_SETTINGS_H__ */

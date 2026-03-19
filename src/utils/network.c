@@ -1,14 +1,14 @@
 #include <NetworkManager.h>
 #include <string.h>
-#include "../vexto-quick-settings.h"
+#include "../labs-quick-settings.h"
 
 static gboolean update_ui_idle(gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
-    if (qs) vexto_quick_settings_ui_update_all(qs);
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
+    if (qs) labs_quick_settings_ui_update_all(qs);
     return FALSE;
 }
 
-static void update_network_state(VextoQuickSettings *qs) {
+static void update_network_state(LabsQuickSettings *qs) {
     NMClient *client = NM_CLIENT(qs->network_data);
     if (!client) return;
 
@@ -63,12 +63,12 @@ static void update_network_state(VextoQuickSettings *qs) {
 }
 
 static void on_nm_notify(GObject *obj, GParamSpec *pspec, gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
     if (qs) update_network_state(qs);
 }
 
 static void on_nm_ready(GObject *obj, GAsyncResult *res, gpointer user_data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)user_data;
+    LabsQuickSettings *qs = (LabsQuickSettings *)user_data;
     GError *error = NULL;
     NMClient *client = nm_client_new_finish(res, &error);
 
@@ -87,11 +87,11 @@ static void on_nm_ready(GObject *obj, GAsyncResult *res, gpointer user_data) {
     }
 }
 
-void vexto_quick_settings_network_init(VextoQuickSettings *qs) {
+void labs_quick_settings_network_init(LabsQuickSettings *qs) {
     nm_client_new_async(NULL, on_nm_ready, qs);
 }
 
-void vexto_quick_settings_network_cleanup(VextoQuickSettings *qs) {
+void labs_quick_settings_network_cleanup(LabsQuickSettings *qs) {
     if (qs->network_data) {
         g_object_unref(NM_CLIENT(qs->network_data));
         qs->network_data = NULL;
@@ -102,7 +102,7 @@ void vexto_quick_settings_network_cleanup(VextoQuickSettings *qs) {
     }
 }
 
-void vexto_quick_settings_network_toggle(VextoQuickSettings *qs) {
+void labs_quick_settings_network_toggle(LabsQuickSettings *qs) {
     NMClient *client = NM_CLIENT(qs->network_data);
     if (!client) return;
 

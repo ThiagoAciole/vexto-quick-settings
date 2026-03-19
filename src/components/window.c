@@ -1,19 +1,19 @@
-#include "../vexto-quick-settings.h"
+#include "../labs-quick-settings.h"
 
 static void on_volume_changed(GtkRange *range, gpointer data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)data;
+    LabsQuickSettings *qs = (LabsQuickSettings *)data;
     double vol = gtk_range_get_value(range) / 100.0;
-    vexto_quick_settings_audio_set_volume(qs, vol);
+    labs_quick_settings_audio_set_volume(qs, vol);
 }
 
 static void on_network_clicked(GtkWidget *widget, GdkEventButton *event, gpointer data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)data;
-    if (qs) vexto_quick_settings_network_toggle(qs);
+    LabsQuickSettings *qs = (LabsQuickSettings *)data;
+    if (qs) labs_quick_settings_network_toggle(qs);
 }
 
 static void on_bluetooth_clicked(GtkWidget *widget, GdkEventButton *event, gpointer data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)data;
-    if (qs) vexto_quick_settings_bluetooth_toggle(qs);
+    LabsQuickSettings *qs = (LabsQuickSettings *)data;
+    if (qs) labs_quick_settings_bluetooth_toggle(qs);
 }
 
 static void on_settings_clicked(GtkButton *btn, gpointer data) {
@@ -21,7 +21,7 @@ static void on_settings_clicked(GtkButton *btn, gpointer data) {
 }
 
 static void on_header_clicked(GtkWidget *widget, GdkEventButton *event, gpointer data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)data;
+    LabsQuickSettings *qs = (LabsQuickSettings *)data;
     if (!qs) return;
 
     if (qs->calendar_window && gtk_widget_get_visible(qs->calendar_window)) {
@@ -58,12 +58,12 @@ static void on_header_clicked(GtkWidget *widget, GdkEventButton *event, gpointer
 }
 
 static gboolean on_window_focus_out(GtkWidget *widget, GdkEventFocus *event, gpointer data) {
-    VextoQuickSettings *qs = (VextoQuickSettings *)data;
-    vexto_quick_settings_window_hide(qs);
+    LabsQuickSettings *qs = (LabsQuickSettings *)data;
+    labs_quick_settings_window_hide(qs);
     return FALSE;
 }
 
-static GtkWidget* create_tile(VextoQuickSettings *qs, const gchar *icon_name, const gchar *text, 
+static GtkWidget* create_tile(LabsQuickSettings *qs, const gchar *icon_name, const gchar *text, 
                               GtkWidget **icon_out, GtkWidget **label_out, GCallback callback) {
     GtkWidget *event_box = gtk_event_box_new();
     GtkWidget *box = gtk_box_new(GTK_ORIENTATION_VERTICAL, 8);
@@ -87,7 +87,7 @@ static GtkWidget* create_tile(VextoQuickSettings *qs, const gchar *icon_name, co
     return event_box;
 }
 
-void vexto_quick_settings_ui_update_all(VextoQuickSettings *qs) {
+void labs_quick_settings_ui_update_all(LabsQuickSettings *qs) {
     if (!qs || !qs->window) return;
 
     /* Network Update */
@@ -182,13 +182,13 @@ void vexto_quick_settings_ui_update_all(VextoQuickSettings *qs) {
     }
 }
 
-void vexto_quick_settings_window_init(VextoQuickSettings *qs) {
+void labs_quick_settings_window_init(LabsQuickSettings *qs) {
     qs->window = gtk_window_new(GTK_WINDOW_TOPLEVEL);
     gtk_window_set_resizable(GTK_WINDOW(qs->window), FALSE);
     gtk_window_set_decorated(GTK_WINDOW(qs->window), FALSE);
     gtk_window_set_keep_above(GTK_WINDOW(qs->window), TRUE);
     gtk_window_set_type_hint(GTK_WINDOW(qs->window), GDK_WINDOW_TYPE_HINT_POPUP_MENU);
-    gtk_widget_set_name(qs->window, "vexto-quick-settings-window");
+    gtk_widget_set_name(qs->window, "labs-quick-settings-window");
 
     GdkScreen *screen = gtk_widget_get_screen(qs->window);
     GdkVisual *visual = gdk_screen_get_rgba_visual(screen);
@@ -268,7 +268,7 @@ void vexto_quick_settings_window_init(VextoQuickSettings *qs) {
     gtk_widget_show_all(main_box);
 }
 
-void vexto_quick_settings_window_show(VextoQuickSettings *qs) {
+void labs_quick_settings_window_show(LabsQuickSettings *qs) {
     if (!qs->window) return;
     gint x, y;
     GdkWindow *gdk_win = gtk_widget_get_window(qs->panel_button);
@@ -279,13 +279,13 @@ void vexto_quick_settings_window_show(VextoQuickSettings *qs) {
     gtk_window_move(GTK_WINDOW(qs->window), x, y);
     gtk_window_set_default_size(GTK_WINDOW(qs->window), POPUP_WIDTH, POPUP_HEIGHT);
     
-    vexto_quick_settings_ui_update_all(qs);
+    labs_quick_settings_ui_update_all(qs);
     gtk_widget_show_all(qs->window);
     gtk_window_present(GTK_WINDOW(qs->window));
     gtk_widget_grab_focus(qs->window);
 }
 
-void vexto_quick_settings_window_hide(VextoQuickSettings *qs) {
+void labs_quick_settings_window_hide(LabsQuickSettings *qs) {
     if (qs->window) gtk_widget_hide(qs->window);
     if (qs->calendar_window) gtk_widget_hide(qs->calendar_window);
 }

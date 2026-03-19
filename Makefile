@@ -1,8 +1,8 @@
-# Makefile for Vexto Quick Settings
+# Makefile for Labs Quick Settings
 # Precise setup for XFCE Panel detection (Clone from Launcher)
 
-NAME = vexto-quick-settings
-SONAME = libvexto-quick-settings.so
+NAME = labs-quick-settings
+SONAME = liblabs-quick-settings.so
 SRC = src/core/main.c src/components/window.c src/utils/style.c \
       src/utils/network.c src/utils/audio.c src/utils/power.c src/utils/bluetooth.c
 OBJ = $(SRC:.c=.o)
@@ -24,10 +24,10 @@ endif
 
 DATADIR = $(PREFIX)/share/xfce4/panel/plugins
 ICONDIR = $(PREFIX)/share/icons/hicolor/48x48/apps
-ASSETDIR = $(PREFIX)/share/vexto-quick-settings/icons
-STYLEDIR = $(PREFIX)/share/vexto-quick-settings/styles
+ASSETDIR = $(PREFIX)/share/labs-quick-settings/icons
+STYLEDIR = $(PREFIX)/share/labs-quick-settings/styles
 
-all: $(SONAME) data/vexto-quick-settings.desktop
+all: $(SONAME) data/labs-quick-settings.desktop
 
 %.o: %.c
 	$(CC) $(CFLAGS) -c -o $@ $<
@@ -35,11 +35,11 @@ all: $(SONAME) data/vexto-quick-settings.desktop
 $(SONAME): $(OBJ)
 	$(CC) -o $@ $(OBJ) $(LDFLAGS)
 
-data/vexto-quick-settings.desktop: data/vexto-quick-settings.desktop.in
-	cp data/vexto-quick-settings.desktop.in data/vexto-quick-settings.desktop
+data/labs-quick-settings.desktop: data/labs-quick-settings.desktop.in
+	cp data/labs-quick-settings.desktop.in data/labs-quick-settings.desktop
 
 clean:
-	rm -f $(OBJ) $(SONAME) data/vexto-quick-settings.desktop
+	rm -f $(OBJ) $(SONAME) data/labs-quick-settings.desktop
 
 install: all
 	mkdir -p $(DESTDIR)$(LIBDIR)
@@ -48,15 +48,15 @@ install: all
 	mkdir -p $(DESTDIR)$(ASSETDIR)
 	mkdir -p $(DESTDIR)$(STYLEDIR)
 	install -m 755 $(SONAME) $(DESTDIR)$(LIBDIR)/
-	install -m 644 data/vexto-quick-settings.desktop $(DESTDIR)$(DATADIR)/
-	install -m 644 data/icons/vexto-quick-settings.svg $(DESTDIR)$(ICONDIR)/
+	install -m 644 data/labs-quick-settings.desktop $(DESTDIR)$(DATADIR)/
+	install -m 644 data/icons/labs-quick-settings.svg $(DESTDIR)$(ICONDIR)/
 	install -m 644 data/styles/main.css $(DESTDIR)$(STYLEDIR)/
 	gtk-update-icon-cache -f -t $(DESTDIR)$(PREFIX)/share/icons/hicolor || true
 
 uninstall:
 	rm -f $(DESTDIR)$(LIBDIR)/$(SONAME)
-	rm -f $(DESTDIR)$(DATADIR)/vexto-quick-settings.desktop
-	rm -f $(DESTDIR)$(ICONDIR)/vexto-quick-settings.svg
+	rm -f $(DESTDIR)$(DATADIR)/labs-quick-settings.desktop
+	rm -f $(DESTDIR)$(ICONDIR)/labs-quick-settings.svg
 	rm -rf $(DESTDIR)$(ASSETDIR)
 	rm -rf $(DESTDIR)$(STYLEDIR)
 

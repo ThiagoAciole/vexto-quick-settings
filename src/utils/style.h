@@ -3,7 +3,7 @@
 
 #include <gtk/gtk.h>
 
-void vexto_quick_settings_style_init(void);
-void vexto_quick_settings_style_apply(GtkWidget *widget);
+void labs_quick_settings_style_init(void);
+void labs_quick_settings_style_apply(GtkWidget *widget);
 
 #endif
